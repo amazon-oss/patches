@@ -1,0 +1,26 @@
+From 2f509f17f461142ce0f77b020bb1c9a0adb423b5 Mon Sep 17 00:00:00 2001
+From: Rulevoid <386998+Rulevoid@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 18:00:00 -0500
+Subject: [PATCH] ACodec: Raise profile/level limit from 32 to 128
+
+MediaTek's OMX.MTK.VIDEO.DECODER.AVC lists all Baseline and Main
+levels before High, so the 32-entry cap stops at High@L1. Chromium
+then rejects it for normal High@L4.1 streams and falls back to
+software decoding.
+---
+ media/libstagefright/ACodec.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/media/libstagefright/ACodec.cpp b/media/libstagefright/ACodec.cpp
+index 4a3b32f..6573637 100644
+--- a/media/libstagefright/ACodec.cpp
++++ b/media/libstagefright/ACodec.cpp
+@@ -71,7 +71,7 @@ typedef hardware::media::omx::V1_0::IGraphicBufferSource HGraphicBufferSource;
+ using hardware::media::omx::V1_0::Status;
+ 
+ enum {
+-    kMaxIndicesToCheck = 32, // used when enumerating supported formats and profiles
++    kMaxIndicesToCheck = 128, // used when enumerating supported formats and profiles
+ };
+ 
+ // OMX errors are directly mapped into status_t range if
